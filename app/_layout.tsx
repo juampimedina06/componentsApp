@@ -6,9 +6,9 @@ import {
 } from "@react-navigation/native";
 import "react-native-reanimated";
 
+import { allRoutes } from "@/constants/Routes";
 import { useThemeColor } from "@/hooks/use-theme-color";
-import ThemedView from "@/presentation/shared/ThemedView";
-import { Text } from "react-native";
+import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
 
@@ -24,9 +24,34 @@ export default function RootLayout() {
       style={{ backgroundColor: backgroundColor, flex: 1 }}
     >
       <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
-        <ThemedView margin>
-          <Text className="mt-10 text-3xl text-dark-primary">HOLA MUNDO</Text>
-        </ThemedView>
+        <Stack
+          screenOptions={{
+            headerShadowVisible: false,
+            contentStyle: {
+              backgroundColor: backgroundColor,
+            },
+            headerStyle: {
+              backgroundColor: backgroundColor,
+            },
+          }}
+        >
+          <Stack.Screen
+            name="index"
+            options={{
+              title: "Components App",
+            }}
+          />
+
+          {allRoutes.map((router) => (
+            <Stack.Screen
+              key={router.name}
+              name={router.name}
+              options={{
+                title: router.title,
+              }}
+            />
+          ))}
+        </Stack>
       </ThemeProvider>
     </GestureHandlerRootView>
   );

@@ -18,7 +18,8 @@ const ThemedView = ({
   bgColor,
   children,
 }: Props) => {
-  const backgroundColor = bgColor ?? useThemeColor({}, "background");
+  const themeBgColor = useThemeColor({}, "background");
+  const backgroundColor = bgColor ?? themeBgColor;
   const safeArea = useSafeAreaInsets();
 
   return (
