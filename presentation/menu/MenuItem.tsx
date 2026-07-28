@@ -22,7 +22,7 @@ const MenuItem = ({
   isLast = false,
 }: Props) => {
   const [routName] = name.split("/");
-  const primaryColor = useThemeColor({}, "icon");
+  const primaryColor = useThemeColor({}, "primary");
 
   return (
     <Pressable
