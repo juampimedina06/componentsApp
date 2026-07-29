@@ -12,7 +12,7 @@ const ThemeButton = ({ className, children, ...rest }: Props) => {
       className={`bg-light-primary dark:bg-dark-primary rounded-xl px-4 py-2 items-center active:opacity-80 ${className}`}
       {...rest}
     >
-      <Text className="text-white dark:text-black  text-2xl">{children}</Text>
+      <Text className=" text-black dark:text-white text-2xl">{children}</Text>
     </Pressable>
   );
 };

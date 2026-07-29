@@ -1,16 +1,17 @@
+import ThemeButton from "@/presentation/shared/ThemeButton";
 import ThemedView from "@/presentation/shared/ThemedView";
-import { Link } from "expo-router";
+import { router } from "expo-router";
 import React from "react";
-import { Text } from "react-native";
 
 const ModalScreen = () => {
   return (
     <ThemedView className="">
-      <Link asChild href="/modal/modal-window">
-        <Text className="text-light-text dark:text-dark-text my-2 text-xl ">
-          Presiona para ver el modal
-        </Text>
-      </Link>
+      <ThemeButton
+        className="mx-4"
+        onPress={() => router.push("/modal/modal-window")}
+      >
+        Abrir Modal
+      </ThemeButton>
     </ThemedView>
   );
 };

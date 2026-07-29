@@ -1,13 +1,8 @@
-import { useColorScheme } from "@/hooks/use-color-scheme";
-import {
-  DarkTheme,
-  DefaultTheme,
-  ThemeProvider,
-} from "@react-navigation/native";
 import "react-native-reanimated";
 
 import { allRoutes } from "@/constants/Routes";
 import { useThemeColor } from "@/hooks/use-theme-color";
+import { ThemeChangerProvider } from "@/presentation/context/ThemeChangerContext";
 import { Stack } from "expo-router";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import "../global.css";
@@ -17,13 +12,12 @@ export default function RootLayout() {
     { light: "white", dark: "black" },
     "background",
   );
-  const colorScheme = useColorScheme();
 
   return (
     <GestureHandlerRootView
       style={{ backgroundColor: backgroundColor, flex: 1 }}
     >
-      <ThemeProvider value={colorScheme === "dark" ? DarkTheme : DefaultTheme}>
+      <ThemeChangerProvider>
         <Stack
           screenOptions={{
             headerShadowVisible: false,
@@ -42,17 +36,20 @@ export default function RootLayout() {
             }}
           />
 
-          {allRoutes.map((router) => (
+          {allRoutes.map((route) => (
             <Stack.Screen
-              key={router.name}
-              name={router.name}
+              key={route.name}
+              name={route.name}
               options={{
-                title: router.title,
+                title: route.title,
+                ...(route.name === "slides/index" && {
+                  headerShown: false,
+                }),
               }}
             />
           ))}
         </Stack>
-      </ThemeProvider>
+      </ThemeChangerProvider>
     </GestureHandlerRootView>
   );
 }

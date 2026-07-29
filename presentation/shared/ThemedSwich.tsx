@@ -27,7 +27,7 @@ const ThemedSwich = ({ text, value, className, onValueChange }: Props) => {
         onValueChange={onValueChange}
         thumbColor={isAndroid ? swichActiveColor : undefined}
         //ios_backgroundColor={value ? "green" : "red"}
-        trackColor={{ false: "red", true: "" }}
+        trackColor={{ false: "grey", true: "" }}
       />
     </Pressable>
   );
